@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Nuevo Servicio de Acueducto - ESPY</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 216mm; /* Tamaño carta */
+        min-height: 279mm;
+        background-color: #ffffff;
+        padding: 25mm;
+        box-sizing: border-box;
+        box-shadow: 0 0 6px rgba(0,0,0,0.2);
+    }
+
+    @page {
+        size: letter;
+        margin: 15mm;
+    }
+
+    /* --- Encabezado --- */
+    .header {
+        display: flex;
+        align-items: center;
+        padding-bottom: 0;
+        margin-bottom: 10px;
+        position: relative;
+    }
+
+    .header-logo {
+        width: 110px;
+        height: auto;
+        margin-right: 20px;
+    }
+
+    .header-text h1 {
+        margin: 0;
+        font-size: 1.1em;
+        font-weight: bold;
+    }
+
+    .header-text h2 {
+        margin: 2px 0 0 0;
+        font-size: 0.9em;
+        font-weight: normal;
+    }
+    
+    .solicitud-number {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+
+    .solicitud-number input {
+        border: none;
+        background: transparent;
+        width: 100px;
+        text-align: center;
+    }
+
+    /* --- Secciones --- */
+    .section {
+        margin-top: 15px;
+    }
+
+    .section h3 {
+        border-bottom: 2px solid #000;
+        font-weight: bold;
+        font-size: 1em;
+        margin-bottom: 10px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 3px 6px;
+        vertical-align: middle;
+    }
+
+    label {
+        font-size: 0.9em;
+        white-space: nowrap;
+    }
+
+    .doc-input {
+        border: none;
+        background: transparent;
+        font-size: 0.9em;
+        outline: none;
+        width: 100%;
+    }
+
+    textarea.doc-input {
+        width: 100%;
+        resize: vertical;
+    }
+
+    /* --- Firmas --- */
+    .signatures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        gap: 10px;
+    }
+
+    .signature-box {
+        width: 48%;
+        text-align: center;
+    }
+
+    .signature-box p {
+        margin: 6px 0;
+    }
+
+    /* --- Botones --- */
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 15px;
+        cursor: pointer;
+        font-size: 0.9em;
+        transition: background 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+
+    @media print {
+        body {
+            background: #fff;
+        }
+        .container {
+            box-shadow: none;
+            margin: 0;
+            width: 100%;
+            padding: 15mm;
+        }
+        .buttons {
+            display: none !important;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="container" id="formContainer">
+
+    <header class="header">
+        <img
+        src="https://drive.google.com/uc?export=view&id=1Xa9QEYr0qZLpIHxYMi94It9rZZ32"" alt="Logo ESPY" class="header-logo">
+        <div class="header-text">
+            <h1>EMPRESA DE SERVICIOS PÚBLICOS DE YOLOMBÓ E.S.P.Y</h1>
+            <h2>FORMATO DE SOLICITUD DE NUEVO SERVICIO DE ACUEDUCTO</h2>
+        </div>
+        <div class="solicitud-number">
+            N° Solicitud: <input type="text" value="1754685689358">
+        </div>
+    </header>
+
+    <!-- 1. Información del Solicitante -->
+    <section class="section">
+        <h3>1. Información del Solicitante</h3>
+        <table>
+            <tr>
+                <td><label>Fecha Solicitud:</label> <input type="date" class="doc-input"></td>
+                <td><label>Nombre Completo:</label> <input type="text" class="doc-input"></td>
+            </tr>
+            <tr>
+                <td><label>Tipo Documento:</label> 
+                    <select class="doc-input"><option></option><option>CC</option><option>TI</option><option>CE</option><option>NIT</option></select>
+                </td>
+                <td><label>Número de Identificación:</label> <input type="text" class="doc-input"></td>
+            </tr>
+            <tr>
+                <td><label>Dirección Notif.:</label> <input type="text" class="doc-input" placeholder="Ej: Calle 12 #34-56"></td>
+                <td><label>Barrio/Vereda Notif.:</label> <input type="text" class="doc-input"></td>
+            </tr>
+            <tr>
+                <td><label>Municipio Notif.:</label> <input type="text" class="doc-input" placeholder="Ej: Yolombó"></td>
+                <td><label>Calidad en que actúa:</label> 
+                    <select class="doc-input"><option></option><option>Propietario</option><option>Representante Legal</option><option>Apoderado</option></select>
+                </td>
+            </tr>
+            <tr>
+                <td><label>Teléfono Fijo:</label> <input type="text" class="doc-input"></td>
+                <td><label>Teléfono Celular:</label> <input type="text" class="doc-input"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><label>Correo Electrónico:</label> <input type="email" class="doc-input" style="width:80%"></td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 2. Información del Predio -->
+    <section class="section">
+        <h3>2. Información del Predio</h3>
+        <table>
+            <tr>
+                <td><label>Dirección del Predio:</label> <input type="text" class="doc-input"></td>
+                <td><label>Barrio/Vereda:</label> <input type="text" class="doc-input"></td>
+            </tr>
+            <tr>
+                <td><label>Matrícula Inmobiliaria:</label> <input type="text" class="doc-input"></td>
+                <td><label>Ref. Catastral:</label> <input type="text" class="doc-input"></td>
+            </tr>
+            <tr>
+                <td><label>Uso del Inmueble:</label> 
+                    <select class="doc-input"><option></option><option>Residencial</option><option>Comercial</option><option>Industrial</option></select>
+                </td>
+                <td><label>Estrato:</label> 
+                    <select class="doc-input"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+                </td>
+            </tr>
+            <tr>
+                <td><label>N° de Unidades:</label> <input type="number" class="doc-input"></td>
+                <td><label>Conexión Actual:</label> 
+                    <select class="doc-input"><option></option><option>Ninguna</option><option>Parcial</option><option>Total</option></select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2"><label>Explicación:</label> <input type="text" class="doc-input" style="width:90%"></td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 3. Descripción -->
+    <section class="section">
+        <h3>3. Descripción de la Solicitud</h3>
+        <textarea class="doc-input" rows="4" placeholder="Describa brevemente la solicitud..."></textarea>
+    </section>
+
+    <!-- 4. Documentos -->
+    <section class="section">
+        <h3>4. Documentos Aportados</h3>
+        <div style="display: flex; gap: 40px;">
+            <div style="flex: 1;">
+                <label><input type="checkbox"> Solicitud por escrito</label><br>
+                <label><input type="checkbox"> Certificado de Estratificación</label><br>
+                <label><input type="checkbox"> Fotocopia de escritura</label>
+            </div>
+            <div style="flex: 1;">
+                <label><input type="checkbox"> Fotocopia de cédula</label><br>
+                <label><input type="checkbox"> Certificado Catastral</label><br>
+                <label><input type="checkbox"> Licencia de construcción</label>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Declaración -->
+    <section class="section">
+        <h3>5. Declaración y Autorización</h3>
+        <p>Declaro bajo la gravedad de juramento que toda la información suministrada es veraz.  
+        Autorizo a la ESPY para el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y sus decretos reglamentarios.</p>
+        <label><input type="checkbox"> Acepto y declaro</label>
+    </section>
+
+    <!-- 6. Firmas -->
+    <section class="section">
+        <h3>6. Firmas</h3>
+        <div class="signatures">
+            <div class="signature-box">
+                <p>Nombre: <input type="text" class="doc-input" style="width:60%"></p>
+                <p>C.C: <input type="text" class="doc-input" style="width:60%"></p>
+                <p><strong>Firma del Solicitante</strong></p>
+            </div>
+            <div class="signature-box">
+                <p>Nombre: <input type="text" class="doc-input" style="width:60%"></p>
+                <p>Cargo: <input type="text" class="doc-input" style="width:60%"></p>
+                <p><strong>Firma del Funcionario</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botones -->
+    <div class="buttons">
+        <button class="btn" id="exportPdfBtn">📄 Exportar a PDF</button>
+        <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+        <button class="btn" id="saveDriveBtn">☁️ Guardar en Drive</button>
+    </div>
+
+</div>
+
+<!-- Librería para PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+document.getElementById("exportPdfBtn").addEventListener("click", function () {
+    document.querySelector('.buttons').style.display = 'none';
+    const element = document.getElementById("formContainer");
+    const opt = {
+        margin: 0,
+        filename: 'Solicitud_ESPY.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(element).save().then(() => {
+        document.querySelector('.buttons').style.display = 'flex';
+    });
+});
+
+// Guardar en Drive (solo aviso)
+document.getElementById("saveDriveBtn").addEventListener("click", function() {
+    alert("Función para guardar en Google Drive pendiente de activar mediante Google Apps Script o API OAuth.");
+});
+</script>
+
+</body>
+</html>
+</html>
